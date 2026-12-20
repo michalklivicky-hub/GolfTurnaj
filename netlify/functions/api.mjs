@@ -133,3 +133,12 @@ export default async function handler(req){
       await accounts.delete(digest(saved.email));
       return respond({ok:true},200,{'set-cookie':clearCookie()});
     }
+    
+    return fail('Neznámá operace.',404);
+  }catch(err){
+    console.error('Golf API error:',err);
+    return fail('Serverová operace se nezdařila. Zkus to znovu.',500);
+  }
+}
+export const config={path:['/api/register','/api/login','/api/logout','/api/data','/api/clear-data','/api/delete-account','/api/recovery-key','/api/recover']};
+
